@@ -1,0 +1,381 @@
+/* ===========================================================================
+   Survey Solutions Dashboard — direction "registre de terrain"
+   Palette : parchemin / sauge, encre, tampons de statut colorés.
+   Display : Zilla Slab (documents officiels) · UI : Inter · Data : IBM Plex Mono
+=========================================================================== */
+
+:root {
+  --bg: #e6ead9;
+  --bg-texture: #dde3cd;
+  --panel: #faf9f3;
+  --panel-alt: #f1efe4;
+  --ink: #1f2e22;
+  --ink-soft: #55624f;
+  --ink-faint: #8a9282;
+  --line: #c7cbb3;
+  --accent: #b5652a;
+  --accent-deep: #7a4a1e;
+  --accent-tint: #f1e0cd;
+
+  --stamp-completed: #3e7c4a;
+  --stamp-completed-bg: #e3ece2;
+  --stamp-approved: #2a5c8a;
+  --stamp-approved-bg: #e1e9f0;
+  --stamp-rejected: #b33a3a;
+  --stamp-rejected-bg: #f3e2e0;
+  --stamp-pending: #8a7226;
+  --stamp-pending-bg: #efe9d6;
+  --stamp-other: #6b5b7a;
+  --stamp-other-bg: #e9e3ee;
+
+  --radius: 4px;
+  --shadow-panel: 0 1px 2px rgba(31, 46, 34, 0.08), 0 8px 24px -12px rgba(31, 46, 34, 0.18);
+
+  --font-display: "Zilla Slab", Georgia, serif;
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --font-data: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-texture) 100%);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px 56px;
+}
+
+/* ---------- Header : bandeau "registre" ---------- */
+
+header.ledger-header {
+  margin: 0 -28px 28px;
+  padding: 30px 28px 26px;
+  background: var(--ink);
+  color: var(--panel);
+  position: relative;
+  overflow: hidden;
+}
+
+header.ledger-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0px,
+    var(--accent) 18px,
+    transparent 18px,
+    transparent 26px
+  );
+  opacity: 0.85;
+}
+
+.eyebrow {
+  font-family: var(--font-data);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+header.ledger-header h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.15rem;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  color: #cfd6c6;
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+/* ---------- Barre de contrôle ---------- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  flex-wrap: wrap;
+}
+
+.field-label {
+  font-family: var(--font-data);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.survey-selector,
+.workspace-selector {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  padding: 9px 14px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  min-width: 230px;
+  cursor: pointer;
+}
+
+.survey-selector:focus-visible,
+.workspace-selector:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.refresh-btn {
+  align-self: flex-end;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: #fff8ef;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button.refresh-btn:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+
+button.refresh-btn:disabled {
+  background: #b7bba9;
+  cursor: not-allowed;
+}
+
+.last-updated {
+  align-self: flex-end;
+  font-family: var(--font-data);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  padding-bottom: 11px;
+}
+
+/* ---------- Bandeau statistiques ---------- */
+
+.stats-strip {
+  display: flex;
+  gap: 28px;
+  padding: 14px 18px;
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.stat-label {
+  font-family: var(--font-data);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- Messages d'état ---------- */
+
+.error {
+  font-family: var(--font-ui);
+  color: var(--stamp-rejected);
+  background: var(--stamp-rejected-bg);
+  border: 1px solid var(--stamp-rejected);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  font-size: 0.92rem;
+}
+
+.empty-state {
+  font-family: var(--font-ui);
+  color: var(--ink-soft);
+  font-style: italic;
+  padding: 32px 8px;
+  text-align: center;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--panel-alt);
+}
+
+/* ---------- Tableau "registre" ---------- */
+
+.table-wrapper {
+  overflow-x: auto;
+  background: var(--panel);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-panel);
+}
+
+.dynamic-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--font-data);
+  font-size: 0.84rem;
+}
+
+.dynamic-table th,
+.dynamic-table td {
+  padding: 10px 16px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.dynamic-table thead th {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--panel);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.dynamic-table tbody tr:nth-child(even) {
+  background: var(--panel-alt);
+}
+
+.dynamic-table tbody tr:hover {
+  background: var(--accent-tint);
+}
+
+/* ---------- Tampon de statut (élément signature) ---------- */
+
+.status-stamp {
+  display: inline-block;
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1.5px dashed currentColor;
+  transform: rotate(-2deg);
+  white-space: nowrap;
+}
+
+.status-stamp--completed {
+  color: var(--stamp-completed);
+  background: var(--stamp-completed-bg);
+}
+
+.status-stamp--approved {
+  color: var(--stamp-approved);
+  background: var(--stamp-approved-bg);
+}
+
+.status-stamp--rejected {
+  color: var(--stamp-rejected);
+  background: var(--stamp-rejected-bg);
+}
+
+.status-stamp--pending {
+  color: var(--stamp-pending);
+  background: var(--stamp-pending-bg);
+}
+
+.status-stamp--other {
+  color: var(--stamp-other);
+  background: var(--stamp-other-bg);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0 14px 40px;
+  }
+  header.ledger-header {
+    margin: 0 -14px 22px;
+    padding: 24px 16px 20px;
+  }
+  header.ledger-header h1 {
+    font-size: 1.6rem;
+  }
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .survey-selector,
+  .workspace-selector {
+    min-width: 0;
+    width: 100%;
+  }
+  button.refresh-btn,
+  .last-updated {
+    align-self: stretch;
+    text-align: center;
+  }
+  .stats-strip {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+.sync-btn {
+  background: var(--stamp-approved);
+}
+.sync-btn:hover:not(:disabled) {
+  background: #1e4463;
+}
+.sync-status {
+  font-family: var(--font-data);
+  font-size: 0.85rem;
+  color: var(--stamp-completed);
+  background: var(--stamp-completed-bg);
+  border: 1px solid var(--stamp-completed);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+}
